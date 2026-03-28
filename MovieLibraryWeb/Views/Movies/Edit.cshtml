@@ -1,0 +1,65 @@
+﻿@model MovieLibraryWeb.Models.Movie
+
+@{
+    ViewData["Title"] = "Редагування фільму";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">Редагування фільму: @Model.Title</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="MovieId" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Назва фільму:</label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Рік виходу:</label>
+                        <input asp-for="ReleaseYear" class="form-control" type="number" />
+                        <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Рейтинг (1-10):</label>
+                        <input asp-for="Rating" class="form-control" type="number" min="1" max="10" />
+                        <span asp-validation-for="Rating" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Жанр:</label>
+                        <select asp-for="GenreId" class="form-select" asp-items="ViewBag.GenreId"></select>
+                        <span asp-validation-for="GenreId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Режисер:</label>
+                        <select asp-for="DirectorId" class="form-select" asp-items="ViewBag.DirectorId"></select>
+                        <span asp-validation-for="DirectorId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Зберегти зміни</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

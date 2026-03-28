@@ -1,0 +1,37 @@
+﻿@model IEnumerable<MovieLibraryWeb.Models.Genre>
+
+@{
+    ViewData["Title"] = "Довідник жанрів";
+}
+
+<h1>Жанри</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary mb-3">➕ Додати жанр</a>
+</p>
+<table class="table table-hover align-middle shadow-sm mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Назва жанру</th>
+            <th class="text-end">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <strong>@Html.DisplayFor(modelItem => item.Name)</strong>
+                </td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.GenreId" class="btn btn-sm btn-warning">
+                        Редагувати
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.GenreId" class="btn btn-sm btn-danger ms-1">
+                        Видалити
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+﻿@model MovieLibraryWeb.Models.Director
+
+@{
+    ViewData["Title"] = "Видалення режисера";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger shadow-sm">
+        <div class="card-body p-5 text-center">
+            <h3>Видалити режисера: <span class="fw-bold">@Model.Name</span>?</h3>
+            <p class="alert alert-warning d-inline-block mt-3">
+                Увага: Будь ласка, переконайтеся, що в базі немає фільмів цього режисера.
+            </p>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="DirectorId" />
+                <button type="submit" class="btn btn-danger px-4">Підтвердити видалення</button>
+                <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Скасувати</a>
+            </form>
+        </div>
+    </div>
+</div>

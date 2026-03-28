@@ -1,0 +1,34 @@
+﻿@model MovieLibraryWeb.Models.Movie
+
+@{
+    ViewData["Title"] = "Видалення фільму";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger shadow">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Підтвердження видалення</h3>
+        </div>
+        <div class="card-body text-center">
+            <h4 class="text-secondary">Ви впевнені, що хочете видалити фільм:</h4>
+            <h2 class="display-5 fw-bold text-dark my-3">"@Model.Title"</h2>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush text-start border rounded">
+                        <li class="list-group-item"><strong>Рік виходу:</strong> @Model.ReleaseYear</li>
+                        <li class="list-group-item"><strong>Рейтинг:</strong> ⭐ @Model.Rating/10</li>
+                        <li class="list-group-item"><strong>Жанр:</strong> @Model.Genre?.Name</li>
+                        <li class="list-group-item"><strong>Режисер:</strong> @Model.Director?.Name</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="MovieId" />
+                <button type="submit" class="btn btn-danger btn-lg px-5 shadow-sm">Так, видалити</button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg px-5 ms-2 shadow-sm">Скасувати</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@model MovieLibraryWeb.Models.Genre
+
+@{
+    ViewData["Title"] = "Додати новий жанр";
+}
+
+<h1> Додавання жанру</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" autocomplete="off">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Назва жанру:</label>
+                <input asp-for="Name" class="form-control" placeholder="Наприклад: Фантастика" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Зберегти" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
